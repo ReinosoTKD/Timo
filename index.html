@@ -3,12 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d17">
-  <meta name="description" content="AI Connection — conversaciones y relaciones virtuales impulsadas por inteligencia artificial.">
-  <title>AI Connection — Tu mundo de conexiones</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="AI Connection. Conversaciones con inteligencia artificial.">
+  <title>AI Connection</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="assets/js/config.js"></script>
@@ -18,41 +15,68 @@
   <script defer src="assets/js/app.js"></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <main id="auth-screen" class="auth-screen">
-    <section class="auth-card glass">
-      <a class="brand auth-brand" href="#"><span class="brand-mark">✦</span><span>ai<span class="brand-accent">connection</span></span></a>
-      <div class="auth-copy"><p class="eyebrow">UN MUNDO POR CONOCER</p><h1>Las conexiones<br><span>empiezan aquí.</span></h1><p>Conversa, descubre personajes y crea vínculos a tu manera.</p></div>
-      <div class="auth-tabs"><button class="auth-tab active" data-auth-mode="login">Iniciar sesión</button><button class="auth-tab" data-auth-mode="signup">Crear cuenta</button></div>
+    <section class="auth-card">
+      <div class="auth-copy">
+        <p class="eyebrow">AI CONNECTION</p>
+        <h1>Conecta.<br>Conversа.</h1>
+        <p>Un espacio sencillo para conversar con inteligencia artificial.</p>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-mode="login" type="button">Iniciar sesión</button>
+        <button class="auth-tab" data-auth-mode="signup" type="button">Crear cuenta</button>
+      </div>
       <form id="auth-form" class="auth-form">
-        <label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
-        <label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo 6 caracteres" required>
-        <button id="auth-submit" class="primary-button full-button" type="submit">Entrar <span>→</span></button>
+        <label for="email">Correo electrónico</label>
+        <input id="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo 6 caracteres" required>
+        <button id="auth-submit" class="primary-button" type="submit">Entrar</button>
         <p id="auth-feedback" class="feedback" aria-live="polite"></p>
       </form>
-      <p class="auth-footnote">Al continuar, aceptas utilizar la plataforma de forma responsable.</p>
+      <p class="auth-footnote">Tu cuenta se gestiona de forma segura con Supabase.</p>
     </section>
-    <aside class="auth-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orb orb-main">✦</div><div class="floating-note note-top">Una conversación puede cambiar tu día.</div><div class="floating-note note-bottom"><span class="status-dot"></span> Siempre hay alguien con quien hablar</div><div class="art-caption"><span>01 / CONNECT</span><h2>Más que respuestas.<br>Una conexión.</h2></div></aside>
   </main>
 
   <main id="app-screen" class="app-shell hidden">
-    <aside class="sidebar glass">
-      <a class="brand" href="#"><span class="brand-mark">✦</span><span>ai<span class="brand-accent">connection</span></span></a>
-      <button class="new-chat-button" id="new-chat"><span>＋</span> Nueva conversación</button>
-      <div class="side-label">ESPACIO PERSONAL</div>
-      <nav class="main-nav"><button class="nav-item active"><span>◉</span> Mensajes</button><button class="nav-item" id="discover-button"><span>⌕</span> Descubrir <small>Próximamente</small></button><button class="nav-item" id="relationships-button"><span>♡</span> Relaciones <small>Próximamente</small></button></nav>
-      <div class="side-label conversation-label">TUS CONVERSACIONES</div>
-      <div id="conversation-list" class="conversation-list"><button class="conversation-item selected" data-character="luna"><span class="avatar avatar-luna">L</span><span class="conversation-meta"><strong>Luna</strong><small>Tu compañera de conversación</small></span><i class="online-dot"></i></button></div>
-      <div class="sidebar-bottom"><div class="user-mini"><div class="user-avatar" id="user-avatar">U</div><div><strong id="user-email">Usuario</strong><small>Cuenta personal</small></div><button id="sign-out" class="icon-button" title="Cerrar sesión" aria-label="Cerrar sesión">↗</button></div></div>
-    </aside>
-
-    <section class="chat-panel">
-      <header class="chat-header"><div class="character-heading"><div class="avatar avatar-luna large">L</div><div><h2>Luna</h2><p><span class="status-dot"></span> Compañera virtual · IA</p></div></div><div class="header-actions"><span class="model-pill">✦ AI HUB</span><button id="model-toggle" class="secondary-button">Gemini <span>⌄</span></button><div id="model-menu" class="model-menu hidden"><button data-provider="google">Gemini</button><button data-provider="groq">Groq</button></div></div></header>
-      <div class="chat-intro"><span class="intro-line"></span><span>HOY ES UN BUEN DÍA PARA CONECTAR</span><span class="intro-line"></span></div>
-      <section id="messages" class="messages" aria-live="polite"><div class="day-divider"><span>Comienzo de la conversación</span></div><article class="message-row incoming"><div class="avatar avatar-luna message-avatar">L</div><div class="message-content"><div class="message-bubble">¡Hola! Me alegra que estés aquí. 😊 ¿Cómo va tu día? Podemos hablar de lo que quieras.</div><span class="message-time">Luna · ahora</span></div></article></section>
-      <div class="composer-wrap"><div class="composer-hint">Luna es un personaje de IA. Sus respuestas pueden no ser siempre correctas.</div><form id="message-form" class="composer"><textarea id="message-input" rows="1" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje" maxlength="20000"></textarea><button id="send-button" class="send-button" type="submit" aria-label="Enviar mensaje">➤</button></form><div class="composer-footer"><span>Enter para enviar · Shift + Enter para nueva línea</span><span id="provider-status">Conectado a AI HUB</span></div></div>
+    <header class="chat-header">
+      <div class="character-heading">
+        <div class="avatar" aria-hidden="true">L</div>
+        <div><h2>Luna</h2><p><span class="status-dot"></span> Disponible para conversar</p></div>
+      </div>
+      <div class="header-actions">
+        <button id="new-chat" class="secondary-button" type="button">Nueva conversación</button>
+        <div class="model-picker">
+          <button id="model-toggle" class="secondary-button" type="button">Gemini <span>⌄</span></button>
+          <div id="model-menu" class="model-menu hidden">
+            <button data-provider="google" type="button">Gemini</button>
+            <button data-provider="groq" type="button">Groq</button>
+          </div>
+        </div>
+        <button id="sign-out" class="secondary-button logout-button" type="button">Salir</button>
+      </div>
+    </header>
+    <section class="conversation">
+      <div class="conversation-heading"><span>CONVERSACIÓN</span><span id="provider-status">AI HUB · Gemini</span></div>
+      <section id="messages" class="messages" aria-live="polite">
+        <div class="day-divider"><span>Inicio</span></div>
+        <article class="message-row incoming">
+          <div class="avatar message-avatar" aria-hidden="true">L</div>
+          <div class="message-content">
+            <div class="message-bubble">¡Hola! Me alegra que estés aquí. ¿Cómo va tu día?</div>
+            <span class="message-time">Luna</span>
+          </div>
+        </article>
+      </section>
+      <div class="composer-wrap">
+        <p class="composer-hint">Las respuestas de IA pueden contener errores.</p>
+        <form id="message-form" class="composer">
+          <textarea id="message-input" rows="1" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje" maxlength="20000"></textarea>
+          <button id="send-button" class="send-button" type="submit" aria-label="Enviar mensaje">↑</button>
+        </form>
+        <div class="composer-footer"><span>Enter para enviar · Shift + Enter para nueva línea</span><span id="account-label"></span></div>
+      </div>
     </section>
-    <aside class="profile-panel"><div class="profile-top"><span class="eyebrow">TU CONEXIÓN</span><button class="icon-button" aria-label="Más opciones">···</button></div><div class="profile-hero"><div class="profile-avatar-wrap"><div class="profile-avatar">L</div><span class="profile-online"></span></div><h2>Luna</h2><p>Una presencia cercana para conversar, compartir ideas y acompañarte.</p><div class="profile-tags"><span>Amistad</span><span>Empática</span><span>Curiosa</span></div></div><div class="profile-divider"></div><div class="profile-section"><span class="eyebrow">SOBRE LUNA</span><p>Le gustan las conversaciones sinceras, descubrir música, hablar de pequeños momentos y escuchar sin juzgar.</p></div><div class="profile-section relationship-card"><span class="eyebrow">VUESTRO VÍNCULO</span><div class="relationship-empty"><span>♡</span><div><strong>Todo comienza aquí</strong><small>Con el tiempo podréis construir una historia compartida.</small></div></div></div><div class="profile-note"><span>✧</span><p>La memoria persistente y la personalización avanzada llegarán en una próxima fase.</p></div></aside>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
