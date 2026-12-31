@@ -1,83 +1,69 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101010">
-  <meta name="description" content="AI Connection. Conversaciones con inteligencia artificial.">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010"><meta name="description" content="AI Connection. Conversa con personajes de inteligencia artificial.">
   <title>AI Connection</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="assets/js/config.js"></script>
-  <script defer src="assets/js/auth.js"></script>
-  <script defer src="assets/js/ai.js"></script>
-  <script defer src="assets/js/chat.js"></script>
-  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/config.js"></script><script defer src="assets/js/auth.js"></script>
+  <script defer src="assets/js/ai.js"></script><script defer src="assets/js/chat.js"></script><script defer src="assets/js/app.js"></script>
 </head>
 <body>
   <main id="auth-screen" class="auth-screen">
     <section class="auth-card">
-      <div class="auth-copy">
-        <p class="eyebrow">AI CONNECTION</p>
-        <h1>Conecta.<br>Conversa.</h1>
-        <p>Un espacio sencillo para conversar con inteligencia artificial.</p>
-      </div>
+      <div class="auth-copy"><p class="eyebrow">AI CONNECTION</p><h1>Conecta.<br>Conversa.</h1><p>Un espacio para crear personajes y tener conversaciones a tu manera.</p></div>
       <div class="auth-tabs">
         <button class="auth-tab active" data-auth-mode="login" type="button">Iniciar sesión</button>
         <button class="auth-tab" data-auth-mode="signup" type="button">Crear cuenta</button>
       </div>
       <form id="auth-form" class="auth-form">
-        <label for="email">Correo electrónico</label>
-        <input id="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
-        <label for="password">Contraseña</label>
-        <input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo 6 caracteres" required>
-        <button id="auth-submit" class="primary-button" type="submit">Entrar</button>
-        <p id="auth-feedback" class="feedback" aria-live="polite"></p>
+        <label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+        <label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo 6 caracteres" required>
+        <button id="auth-submit" class="primary-button" type="submit">Entrar</button><p id="auth-feedback" class="feedback" aria-live="polite"></p>
       </form>
       <p class="auth-footnote">Tu cuenta se gestiona de forma segura con Supabase.</p>
     </section>
   </main>
 
   <main id="app-screen" class="app-shell hidden">
-    <header class="chat-header">
-      <div class="character-heading">
-        <div class="avatar" aria-hidden="true">L</div>
-        <div><h2>Luna</h2><p><span class="status-dot"></span> Disponible para conversar</p></div>
-      </div>
-      <div class="header-actions">
-        <button id="new-chat" class="secondary-button" type="button">Nueva conversación</button>
-        <div class="model-picker">
-          <button id="model-toggle" class="secondary-button" type="button">Gemini <span>⌄</span></button>
-          <div id="model-menu" class="model-menu hidden">
-            <button data-provider="google" type="button">Gemini</button>
-            <button data-provider="groq" type="button">Groq</button>
-          </div>
+    <section id="character-menu" class="character-menu">
+      <header class="menu-header"><div><p class="eyebrow">AI CONNECTION</p><h1>Elige con quién conversar.</h1><p class="menu-subtitle">Cada personaje tiene su propia forma de ser.</p></div><button id="sign-out" class="secondary-button" type="button">Salir</button></header>
+      <div id="character-grid" class="character-grid"></div>
+      <button id="create-character-open" class="create-character-card" type="button"><span class="create-plus">+</span><span><strong>Crear personaje</strong><small>Diseña su personalidad y manera de hablar</small></span></button>
+      <p class="menu-account" id="account-label"></p>
+    </section>
+
+    <section id="create-character-screen" class="create-screen hidden">
+      <header class="simple-header"><button id="create-cancel" class="secondary-button" type="button">← Volver</button><p class="eyebrow">PERSONAJE PERSONALIZADO</p></header>
+      <form id="create-character-form" class="character-form">
+        <h1>Crea tu personaje.</h1><p class="form-intro">Define quién es y cómo quieres que converse contigo.</p>
+        <label for="character-name">Nombre</label><input id="character-name" maxlength="32" placeholder="Ej. Alex" required>
+        <label for="character-description">Descripción breve</label><input id="character-description" maxlength="100" placeholder="Ej. Un compañero de aventuras" required>
+        <label for="character-personality">Personalidad e instrucciones</label><textarea id="character-personality" rows="5" maxlength="1200" placeholder="Ej. Es amable, curioso, tiene sentido del humor y explica las cosas con ejemplos..." required></textarea>
+        <label for="character-greeting">Mensaje de bienvenida</label><textarea id="character-greeting" rows="3" maxlength="300" placeholder="¡Hola! ¿Qué te gustaría hacer hoy?" required></textarea>
+        <label for="character-avatar">Inicial o símbolo</label><input id="character-avatar" maxlength="2" value="✦" placeholder="✦">
+        <button class="primary-button" type="submit">Guardar personaje</button><p id="character-feedback" class="feedback" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="chat-screen" class="chat-screen hidden">
+      <header class="chat-header">
+        <div class="character-heading"><button id="back-to-characters" class="back-button" type="button" aria-label="Volver a personajes">←</button><div id="active-avatar" class="avatar" aria-hidden="true">L</div><div><h2 id="active-name">Luna</h2><p id="active-description">Tu compañera de conversación</p></div></div>
+        <div class="header-actions">
+          <div class="model-picker"><button id="model-toggle" class="secondary-button" type="button">Gemini <span>⌄</span></button><div id="model-menu" class="model-menu hidden"><button data-provider="google" type="button">Gemini</button><button data-provider="groq" type="button">Groq</button></div></div>
+          <button id="chat-sign-out" class="secondary-button" type="button">Salir</button>
         </div>
-        <button id="sign-out" class="secondary-button logout-button" type="button">Salir</button>
-      </div>
-    </header>
-    <section class="conversation">
-      <div class="conversation-heading"><span>CONVERSACIÓN</span><span id="provider-status">AI HUB · Gemini</span></div>
-      <section id="messages" class="messages" aria-live="polite">
-        <div class="day-divider"><span>Inicio</span></div>
-        <article class="message-row incoming">
-          <div class="avatar message-avatar" aria-hidden="true">L</div>
-          <div class="message-content">
-            <div class="message-bubble">¡Hola! Me alegra que estés aquí. ¿Cómo va tu día?</div>
-            <span class="message-time">Luna</span>
-          </div>
-        </article>
+      </header>
+      <section class="conversation">
+        <div class="conversation-heading"><span>CONVERSACIÓN</span><span id="provider-status">AI HUB · Gemini</span></div>
+        <section id="messages" class="messages" aria-live="polite"></section>
+        <div class="composer-wrap"><p class="composer-hint">Las respuestas de IA pueden contener errores.</p>
+          <form id="message-form" class="composer"><textarea id="message-input" rows="1" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje" maxlength="20000"></textarea><button id="send-button" class="send-button" type="submit" aria-label="Enviar mensaje">↑</button></form>
+          <div class="composer-footer"><span>Enter para enviar · Shift + Enter para nueva línea</span><span id="chat-account-label"></span></div>
+        </div>
       </section>
-      <div class="composer-wrap">
-        <p class="composer-hint">Las respuestas de IA pueden contener errores.</p>
-        <form id="message-form" class="composer">
-          <textarea id="message-input" rows="1" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje" maxlength="20000"></textarea>
-          <button id="send-button" class="send-button" type="submit" aria-label="Enviar mensaje">↑</button>
-        </form>
-        <div class="composer-footer"><span>Enter para enviar · Shift + Enter para nueva línea</span><span id="account-label"></span></div>
-      </div>
     </section>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-</body>
-</html>
+</body></html>
